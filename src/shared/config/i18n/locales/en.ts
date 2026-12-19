@@ -234,7 +234,8 @@ export const en = {
     loadFailed: "Could not load the recordings.",
     emptyTitle: "No recordings yet",
     emptyHint: "The host can start a recording while the meeting is live.",
-    storageHint: "Recordings are saved on the server at the path below.",
+    storageHint: "Recordings are stored in cloud storage. Open a finished recording with its link.",
+    open: "Open recording",
     copyPath: "Copy path",
     copied: "Copied",
     duration: "Duration {{duration}}",
@@ -243,6 +244,7 @@ export const en = {
       start: "Could not start the recording. Please try again.",
       stop: "Could not stop the recording. Please try again.",
       conflict: "The recording state has changed. Please check the list and try again.",
+      notConfigured: "Recording storage is not configured on the server.",
     },
   },
   schedule: {

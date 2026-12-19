@@ -233,7 +233,8 @@ export const vi = {
     loadFailed: "Không tải được danh sách bản ghi hình.",
     emptyTitle: "Chưa có bản ghi hình",
     emptyHint: "Host có thể bắt đầu ghi hình khi cuộc họp đang diễn ra.",
-    storageHint: "Bản ghi hình được lưu trên máy chủ tại đường dẫn bên dưới.",
+    storageHint: "Bản ghi hình được lưu trên kho lưu trữ đám mây. Bấm liên kết để mở bản ghi đã xong.",
+    open: "Mở bản ghi",
     copyPath: "Sao chép đường dẫn",
     copied: "Đã sao chép",
     duration: "Thời lượng {{duration}}",
@@ -242,6 +243,7 @@ export const vi = {
       start: "Không bắt đầu được ghi hình. Vui lòng thử lại.",
       stop: "Không dừng được ghi hình. Vui lòng thử lại.",
       conflict: "Trạng thái ghi hình đã thay đổi. Hãy kiểm tra lại danh sách rồi thử lại.",
+      notConfigured: "Máy chủ chưa cấu hình nơi lưu bản ghi hình.",
     },
   },
   schedule: {

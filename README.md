@@ -19,6 +19,15 @@ VITE_API_HOST_URL=http://localhost:8080     # không có tiền tố /api/v1
 VITE_SOCKET_URL=ws://localhost:8080/ws
 ```
 
+Bản production (`.env.production`) trỏ tới backend trên Railway, bắt buộc dùng `https` và `wss`:
+
+```
+VITE_API_HOST_URL=https://good-meet-be-production.up.railway.app
+VITE_SOCKET_URL=wss://good-meet-be-production.up.railway.app/ws
+```
+
+FE không cần khóa LiveKit: địa chỉ media server và token do backend trả về khi vào phòng. Khóa LiveKit và khóa R2 chỉ đặt ở biến môi trường của backend.
+
 Lệnh khác: `yarn lint`, `yarn typecheck`, `yarn test:ci`, `yarn build`, `yarn test:e2e`.
 
 ## Xác định người gọi (không JWT)
@@ -52,10 +61,11 @@ Lệnh khác: `yarn lint`, `yarn typecheck`, `yarn test:ci`, `yarn build`, `yarn
 
 Nút **Ghi hình** trên thanh trên của phòng họp mở panel `features/recording`.
 
-- Host bấm "Bắt đầu ghi hình" (`POST /meetings/{code}/recordings`) và "Dừng ghi hình" (`POST /meetings/{code}/recordings/stop`). Lỗi 409 (phòng chưa live, đang ghi sẵn hoặc chưa ghi) báo chung là trạng thái đã thay đổi.
-- Mọi participant xem được danh sách bản ghi (`GET /meetings/{code}/recordings`, gồm cả các phiên trước), mỗi bản có trạng thái `RECORDING` / `COMPLETED` / `FAILED`, giờ bắt đầu, thời lượng và đường dẫn file. Danh sách tự làm mới mỗi 5 giây.
+- Host bấm "Bắt đầu ghi hình" (`POST /meetings/{code}/recordings`) và "Dừng ghi hình" (`POST /meetings/{code}/recordings/stop`). Lỗi 409 (phòng chưa live, đang ghi sẵn hoặc chưa ghi) báo chung là trạng thái đã thay đổi. Lỗi 503 nghĩa là backend chưa cấu hình bucket lưu bản ghi.
+- Mọi participant xem được danh sách bản ghi (`GET /meetings/{code}/recordings`, gồm cả các phiên trước), mỗi bản có trạng thái `RECORDING` / `COMPLETED` / `FAILED`, giờ bắt đầu và thời lượng. Danh sách tự làm mới mỗi 5 giây.
 - Khi có bản ghi đang chạy, thanh trên hiện chấm **REC** cho tất cả mọi người (ẩn trên màn hình nhỏ cùng với khối trạng thái phiên).
-- Backend lưu file `.mp4` trên ổ đĩa máy chủ và chỉ trả `filePath` trên máy chủ, không có URL tải, nên FE hiển thị đường dẫn kèm nút sao chép thay vì phát hay tải trực tiếp.
+- Backend để LiveKit egress tải file `.mp4` thẳng lên bucket Cloudflare R2. API trả `fileLocation` (khóa object trong bucket) và `fileUrl` (liên kết xem hoặc tải, là `null` nếu backend chưa đặt `R2_PUBLIC_BASE_URL`). FE hiện nút "Mở bản ghi" khi bản ghi `COMPLETED` và có `fileUrl`; ngoài ra luôn hiện `fileLocation` kèm nút sao chép (sao chép `fileUrl` nếu có).
+- Backend báo `COMPLETED` ngay khi dừng nhưng file có thể còn đang tải lên R2, nên liên kết mở ngay sau khi dừng có thể chưa dùng được trong vài giây.
 
 ## Ghi chú, biên bản và trợ lý AI
 

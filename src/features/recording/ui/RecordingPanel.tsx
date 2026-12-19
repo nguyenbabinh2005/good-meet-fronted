@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Circle, Copy, Square, Video } from 'lucide-react'
+import { Circle, Copy, Download, Square, Video } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getApiError } from '../../../shared/api/api-error'
@@ -23,12 +23,19 @@ const formatDuration = (recording: Recording) => {
   return `${String(minutes).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
 }
 
+const controlErrorKey = (status: number | undefined, action: 'start' | 'stop') => {
+  if (status === 409) return 'recording.errors.conflict'
+  if (status === 503) return 'recording.errors.notConfigured'
+  return `recording.errors.${action}`
+}
+
 type RecordingItemProps = { locale: string; recording: Recording }
 
 const RecordingItem = ({ locale, recording }: RecordingItemProps) => {
   const { t } = useTranslation()
   const { copied, copy } = useCopyFeedback()
   const duration = formatDuration(recording)
+  const canOpen = recording.status === 'COMPLETED' && Boolean(recording.fileUrl)
 
   return (
     <article className={styles.item}>
@@ -37,9 +44,19 @@ const RecordingItem = ({ locale, recording }: RecordingItemProps) => {
         <time dateTime={recording.startedAt}>{formatDateTime(recording.startedAt, locale)}</time>
       </header>
       {duration && <p className={styles.duration}>{t('recording.duration', { duration })}</p>}
+      {canOpen && (
+        <a className={styles.link} href={recording.fileUrl ?? undefined} rel="noreferrer" target="_blank">
+          <Download size={14} />
+          <span>{t('recording.open')}</span>
+        </a>
+      )}
       <div className={styles.path}>
-        <code>{recording.filePath}</code>
-        <button aria-label={t('recording.copyPath')} onClick={() => void copy(recording.filePath)} type="button">
+        <code>{recording.fileLocation}</code>
+        <button
+          aria-label={t('recording.copyPath')}
+          onClick={() => void copy(recording.fileUrl ?? recording.fileLocation)}
+          type="button"
+        >
           <Copy size={14} />
           <span>{copied ? t('recording.copied') : t('recording.copyPath')}</span>
         </button>
@@ -70,8 +87,7 @@ export const RecordingPanel = ({ code, isHost, participantId }: RecordingPanelPr
       if (action === 'start') await startMutation.mutateAsync(input)
       else await stopMutation.mutateAsync(input)
     } catch (failure) {
-      const info = getApiError(failure)
-      setError(info?.status === 409 ? t('recording.errors.conflict') : t(`recording.errors.${action}`))
+      setError(t(controlErrorKey(getApiError(failure)?.status, action)))
     } finally {
       await queryClient.invalidateQueries({ queryKey: recordingsQueryKey(code, participantId) })
     }

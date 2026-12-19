@@ -2,8 +2,8 @@ export type RecordingStatus = 'COMPLETED' | 'FAILED' | 'RECORDING'
 
 export type Recording = {
   endedAt: string | null
-  filePath: string
   fileLocation: string
+  fileUrl: string | null
   id: string
   startedAt: string
   startedByParticipantId: string
