@@ -1,5 +1,11 @@
 import { lazy } from 'react'
 
+export const AdminHomePage = lazy(() => import('../../pages/admin/AdminHomePage'))
+export const AdminLayout = lazy(() => import('../../pages/admin/AdminLayout'))
+export const AdminStatisticsPage = lazy(() => import('../../pages/admin/AdminStatisticsPage'))
+export const AdminMeetingDetailPage = lazy(() => import('../../pages/admin-meetings/AdminMeetingDetailPage'))
+export const AdminMeetingsPage = lazy(() => import('../../pages/admin-meetings/AdminMeetingsPage'))
+export const AdminUsersPage = lazy(() => import('../../pages/admin-users/AdminUsersPage'))
 export const HomePage = lazy(() => import('../../pages/home/HomePage'))
 export const JoinMeetingPage = lazy(() => import('../../pages/join-meeting/JoinMeetingPage'))
 export const LoginPage = lazy(() => import('../../pages/login/LoginPage'))

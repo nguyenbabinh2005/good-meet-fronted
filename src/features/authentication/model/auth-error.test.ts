@@ -14,6 +14,7 @@ const failure = (status: number) =>
 describe('describeAuthError', () => {
   it.each([
     [401, 'authentication.errors.invalidCredentials'],
+    [403, 'authentication.errors.accountLocked'],
     [409, 'authentication.errors.emailAlreadyRegistered'],
     [400, 'authentication.errors.validation'],
   ])('maps %s to %s', (status, key) => {

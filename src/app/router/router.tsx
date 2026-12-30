@@ -1,6 +1,12 @@
 import { createBrowserRouter } from 'react-router-dom'
 import { AppLayout } from '../../widgets/app-header/AppLayout'
 import {
+  AdminHomePage,
+  AdminLayout,
+  AdminMeetingDetailPage,
+  AdminMeetingsPage,
+  AdminStatisticsPage,
+  AdminUsersPage,
   HomePage,
   JoinMeetingPage,
   LoginPage,
@@ -57,6 +63,17 @@ export const router = createBrowserRouter([
             element: <MeetingDetailPage />,
           },
           { path: 'settings', element: <SettingsPage /> },
+          {
+            path: 'admin',
+            element: <AdminLayout />,
+            children: [
+              { index: true, element: <AdminHomePage /> },
+              { path: 'statistics', element: <AdminStatisticsPage /> },
+              { path: 'users', element: <AdminUsersPage /> },
+              { path: 'meetings', element: <AdminMeetingsPage /> },
+              { path: 'meetings/:meetingId', element: <AdminMeetingDetailPage /> },
+            ],
+          },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

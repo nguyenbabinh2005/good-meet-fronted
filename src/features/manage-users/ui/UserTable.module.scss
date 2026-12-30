@@ -1,0 +1,81 @@
+@use "../../../app/styles/variables" as vars;
+
+.list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  align-items: center;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto 130px;
+  padding: 14px 0;
+}
+
+.identity {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+
+  span {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+
+  .self {
+    font-weight: 500;
+  }
+}
+
+.badges {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.active,
+.locked {
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+.active {
+  background: #ecfdf3;
+  color: #067647;
+}
+
+.locked {
+  background: #fef3f2;
+  color: #b42318;
+}
+
+.action {
+  gap: 6px;
+}
+
+@media (max-width: vars.$breakpoint-mobile) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .badges {
+    justify-content: flex-start;
+  }
+
+  .action {
+    justify-self: start;
+  }
+}

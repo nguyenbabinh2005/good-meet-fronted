@@ -1,0 +1,85 @@
+.totals {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 0;
+
+  div {
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  dt {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+
+  dd {
+    font-size: 2rem;
+    font-weight: 750;
+    margin: 4px 0 0;
+  }
+}
+
+.heading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+
+  h2 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+}
+
+.scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.chart {
+  display: flex;
+  gap: 2px;
+  height: 200px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    flex: 1 0 4px;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.value {
+  color: var(--color-muted);
+  font-size: 0.65rem;
+  height: 16px;
+}
+
+.track {
+  align-items: flex-end;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex: 1;
+}
+
+.bar {
+  background: currentColor;
+  border-radius: 3px 3px 0 0;
+  opacity: 0.75;
+  width: 100%;
+}
+
+.axis {
+  color: var(--color-muted);
+  display: flex;
+  font-size: 0.75rem;
+  justify-content: space-between;
+  padding-top: 6px;
+}
